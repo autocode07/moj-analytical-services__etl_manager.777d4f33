@@ -1,0 +1,31 @@
+{
+    "$schema" : "https://raw.githubusercontent.com/moj-analytical-services/etl_manager/master/etl_manager/specs/table_schema.json",
+    "name": "pay",
+    "description": "Check glue specific works",
+    "data_format": "csv",
+    "location": "pay/",
+    "columns": [
+        {
+            "name": "employee_id",
+            "type": "int",
+            "description": "an ID for each employee"
+        },
+        {
+            "name": "annual_salary",
+            "type": "float",
+            "description": "Annual salary"
+        }
+    ],
+    "glue_specific": {
+        "Parameters": {
+            "skip.header.line.count": "1"
+        },
+        "StorageDescriptor": {
+            "Parameters": {
+                "skip.header.line.count": "1"
+            }
+        }
+    }
+
+
+}

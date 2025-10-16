@@ -1,0 +1,6 @@
+{
+    "description": "Example database",
+    "name": "workforce",
+    "bucket": "my-bucket",
+    "base_folder": "database/database1"
+}
