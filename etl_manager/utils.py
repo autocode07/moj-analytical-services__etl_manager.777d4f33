@@ -66,9 +66,6 @@ def _validate_string(s, allowed_chars = "_") :
 
     invalid_chars = string.punctuation
 
-    for a in allowed_chars :
-        invalid_chars = invalid_chars.replace(a, "")
-
     if any(char in invalid_chars for char in s) :
         raise ValueError("punctuation excluding ({}) is not allowed in string".format(allowed_chars))
 
