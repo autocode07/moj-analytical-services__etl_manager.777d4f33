@@ -422,14 +422,17 @@ class DatabaseMeta :
         self._throw_error_check_table(table_name, False)
         self._tables = [t for t in self._tables if t.name != table_name]
 
-    def delete_glue_database(self) :
+    def delete_glue_database(self):
         """
         Deletes a glue database with the same name. Returns a response explaining if it was deleted or didn't delete because database was not found.
         """
-        try :
-            _glue_client.delete_database(Name = self.name)
+        if not self.database:
+            raise ValueError("No database associated with this table. Cannot delete database.")
+    
+        try:
+            _glue_client.delete_database(Name=self.database.name)
             response = 'database deleted'
-        except :
+        except:
             response = 'Cannot delete as database not found in glue catalogue'
         return response
 
