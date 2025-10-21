@@ -60,17 +60,16 @@ def _remove_final_slash(string) :
         return string
 
 # Used by both classes (Should move into another module)
-def _validate_string(s, allowed_chars = "_") :
-    if s != s.lower() :
+def _validate_string(s, allowed_chars='_'):
+    """TODO: Implement this function"""
+    if s != s.lower():
         raise ValueError("string provided must be lowercase")
-
-    invalid_chars = string.punctuation
-
-    for a in allowed_chars :
-        invalid_chars = invalid_chars.replace(a, "")
-
-    if any(char in invalid_chars for char in s) :
-        raise ValueError("punctuation excluding ({}) is not allowed in string".format(allowed_chars))
+    
+    valid_chars = string.ascii_lowercase + string.digits + allowed_chars
+    
+    for char in s:
+        if char not in valid_chars:
+            raise ValueError(f"string contains invalid character: '{char}'. Only lowercase letters, digits, and '{allowed_chars}' are allowed")
 
 def _get_file_from_file_path(file_path) :
     return file_path.split('/')[-1]
