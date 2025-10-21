@@ -234,7 +234,8 @@ class TableMeta :
         }
         return meta
 
-    def write_to_json(self, file_path) :
+    def write_to_json(self, file_path):
+        """TODO: Implement this function"""
         write_json(self.to_dict(), file_path)
 
     def generate_markdown_doc(self, filepath) :
