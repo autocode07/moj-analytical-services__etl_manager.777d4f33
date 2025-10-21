@@ -370,13 +370,6 @@ class DatabaseMeta :
         return table_names
 
     @property
-    def s3_database_path(self) :
-        """
-        Returns the s3 path to the database
-        """
-        return os.path.join('s3://', self.bucket, self.base_folder)
-
-    @property
     def s3_athena_temp_folder(self) :
         """
         Athena needs to use a temporary bucket to run queries
@@ -447,25 +440,6 @@ class DatabaseMeta :
         else :
             database_obj_folder = database_obj_folder if database_obj_folder == '' else _end_with_slash(database_obj_folder)
             bucket.objects.filter(Prefix=database_obj_folder).delete()
-
-    def create_glue_database(self) :
-        """
-        Creates a database in Glue based on the database object calling the method function. If a database with the same name (db.name) already exists it overwrites it.
-        """
-        db = {
-            "DatabaseInput": {
-                "Description": self.description,
-                "Name": self.name,
-            }
-        }
-
-        del_resp = self.delete_glue_database()
-
-        _glue_client.create_database(**db)
-
-        for tab in self._tables :
-            glue_table_def = tab.glue_table_definition(self.s3_database_path)
-            _glue_client.create_table(DatabaseName = self.name, TableInput = glue_table_def)
 
     def to_dict(self) :
         db_dict = {
